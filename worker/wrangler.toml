@@ -1,0 +1,21 @@
+name = "pbb-lookup-portal"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "../public"
+binding = "ASSETS"
+
+[vars]
+# Leave empty so the portal does not auto-expire; disable via PORTAL_DISABLED or `npx wrangler delete` when ready
+EXPIRES_AT = ""
+# Set to "true" to immediately shut down the portal
+PORTAL_DISABLED = "false"
+# Set to "true" to temporarily disable employee searches while keeping status active
+SEARCH_DISABLED = "false"
+# Session lifetime in seconds (default: 30 minutes)
+SESSION_TTL_SECONDS = "1800"
+
+# Required secrets (configure via `wrangler secret put` — never commit values):
+#   npx wrangler secret put ACCESS_PIN
+#   npx wrangler secret put SESSION_SECRET
